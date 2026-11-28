@@ -1,0 +1,104 @@
+[
+  {
+    "subsystem": "flags",
+    "op": "set",
+    "id": "east-x",
+    "event_id": "east-x",
+    "desk": "east",
+    "flag": "x",
+    "value": 0
+  },
+  {
+    "subsystem": "flags",
+    "op": "set",
+    "id": "east-y",
+    "event_id": "east-y",
+    "desk": "east",
+    "flag": "y",
+    "value": 0
+  },
+  {
+    "subsystem": "flags",
+    "op": "set",
+    "id": "west-x",
+    "event_id": "west-x",
+    "desk": "west",
+    "flag": "x",
+    "value": 0
+  },
+  {
+    "subsystem": "flags",
+    "op": "set",
+    "id": "west-y",
+    "event_id": "west-y",
+    "desk": "west",
+    "flag": "y",
+    "value": 0
+  },
+  {
+    "subsystem": "flags",
+    "op": "set",
+    "id": "west-z",
+    "event_id": "west-z",
+    "desk": "west",
+    "flag": "z",
+    "value": 0
+  },
+  {
+    "subsystem": "signoff",
+    "op": "inspect",
+    "id": "east-review",
+    "event_id": "east-review",
+    "desk": "east",
+    "prerequisite": "x",
+    "expected": 0,
+    "disposition": "y"
+  },
+  {
+    "subsystem": "signoff",
+    "op": "inspect",
+    "id": "west-review",
+    "event_id": "west-review",
+    "desk": "west",
+    "prerequisite": "y",
+    "expected": 0,
+    "disposition": "x"
+  },
+  {
+    "subsystem": "signoff",
+    "op": "inspect",
+    "id": "west-third",
+    "event_id": "west-third",
+    "desk": "west",
+    "prerequisite": "x",
+    "expected": 1,
+    "disposition": "z"
+  },
+  {
+    "subsystem": "desk_merge",
+    "op": "apply",
+    "id": "drill-isolated",
+    "event_id": "drill-isolated",
+    "contract": "isolated",
+    "priority": ["east-review", "west-review"],
+    "signoffs": ["east-review", "west-review"]
+  },
+  {
+    "subsystem": "desk_merge",
+    "op": "apply",
+    "id": "shared-two",
+    "event_id": "shared-two",
+    "contract": "shared",
+    "priority": ["east-review", "west-review"],
+    "signoffs": ["east-review", "west-review"]
+  },
+  {
+    "subsystem": "desk_merge",
+    "op": "apply",
+    "id": "shared-three",
+    "event_id": "shared-three",
+    "contract": "shared",
+    "priority": ["east-review", "west-review", "west-third"],
+    "signoffs": ["east-review", "west-review", "west-third"]
+  }
+]

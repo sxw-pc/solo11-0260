@@ -3,6 +3,10 @@ from . import flags
 from .store import act, one
 
 
+def stored(db, key):
+    return one(db, 'SELECT rowid AS seq,* FROM desk_signoffs WHERE id=?', (key,))
+
+
 def handle(db, command):
     if command['op'] != 'inspect':
         return {'decision': 'unknown_operation'}

@@ -1,10 +1,14 @@
 """Manage temporary synthetic incident flags for isolated supervisor desks."""
-from .store import act, one
+from .store import act, many, one
 
 
 def current(db, desk, flag):
     row = one(db, 'SELECT value FROM desk_flags WHERE desk=? AND flag=?', (desk, flag))
     return row['value'] if row else None
+
+
+def values(db, desk):
+    return {row['flag']: row['value'] for row in many(db, 'SELECT flag,value FROM desk_flags WHERE desk=? ORDER BY flag', (desk,))}
 
 
 def update(db, desk, flag, value):
