@@ -1,0 +1,353 @@
+[
+  {
+    "subsystem": "capture",
+    "op": "source",
+    "event_id": "read-source",
+    "id": "read-simulator",
+    "generation": 1,
+    "collector": "local-lab"
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-read-n",
+    "id": "obs-read-n",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 1,
+    "object_uid": "read-n",
+    "request_id": "req-read-n",
+    "actor": "local-lab",
+    "at": 4,
+    "digest": "f5e855dc99bba22041a79946206d0d1bb740a6b70bbeb31b1c489e3a97794cff"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-47-north",
+    "id": "read-n",
+    "evidence": "obs-read-n",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "client": "north",
+      "tick": 4,
+      "display": "ready",
+      "versions": {
+        "blue": "r1",
+        "green": "r2"
+      }
+    }
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "assess_display",
+    "event_id": "check-display-before",
+    "rehearsal": "rehearsal-47",
+    "expected_display": "ready",
+    "required_clients": [
+      "north",
+      "south"
+    ]
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "contract",
+    "event_id": "contract-site-47",
+    "kind": "site",
+    "rehearsal": "rehearsal-47",
+    "target_revision": "r2",
+    "expected_display": "ready",
+    "clients": [
+      "north",
+      "south"
+    ],
+    "axis": "blue-green",
+    "window_lo": 3,
+    "window_hi": 7
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-early",
+    "id": "read-s",
+    "evidence": "obs-read-s",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "client": "south",
+      "tick": 2,
+      "display": "ready",
+      "versions": {
+        "blue": "r2",
+        "green": "r1"
+      }
+    }
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-read-s",
+    "id": "obs-read-s",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 2,
+    "object_uid": "read-s",
+    "request_id": "req-read-s",
+    "actor": "local-lab",
+    "at": 2,
+    "digest": "faf472640c1291a9e8806408494135fc05e04e933a55db690e569f928791cf7d"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-47-south",
+    "id": "read-s",
+    "evidence": "obs-read-s",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "client": "south",
+      "tick": 2,
+      "display": "ready",
+      "versions": {
+        "blue": "r2",
+        "green": "r1"
+      }
+    }
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "contract",
+    "event_id": "contract-trial-47",
+    "kind": "trial",
+    "rehearsal": "rehearsal-47",
+    "target_revision": "r2",
+    "expected_display": "ready",
+    "clients": [
+      "north",
+      "south"
+    ],
+    "pins": {
+      "north": {
+        "tick": 4,
+        "route": "green"
+      },
+      "south": {
+        "tick": 2,
+        "route": "blue"
+      }
+    },
+    "named_reads": [
+      {
+        "client": "north",
+        "tick": 4,
+        "route": "green"
+      },
+      {
+        "client": "south",
+        "tick": 2,
+        "route": "blue"
+      }
+    ]
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-read-n-trial",
+    "id": "obs-read-n-trial",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 3,
+    "object_uid": "read-n-trial",
+    "request_id": "req-read-n-trial",
+    "actor": "local-lab",
+    "at": 4,
+    "digest": "bef81d4757cb6fcc6eac732d2ca7736bb90b595811cdab0d24c9ee15c312f318"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-47-north-trial",
+    "id": "read-n-trial",
+    "evidence": "obs-read-n-trial",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "client": "north",
+      "tick": 4,
+      "route": "green",
+      "revision": "r2",
+      "axis": "blue-green",
+      "scope": "trial",
+      "contract": "contract-trial-47",
+      "versions": {
+        "blue": "r1",
+        "green": "r2"
+      }
+    }
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-read-s-trial",
+    "id": "obs-read-s-trial",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 4,
+    "object_uid": "read-s-trial",
+    "request_id": "req-read-s-trial",
+    "actor": "local-lab",
+    "at": 2,
+    "digest": "f842d60800bcfe3466037852163f35ed555577a8af75f8ca9ddd53d90723894d"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-47-south-trial",
+    "id": "read-s-trial",
+    "evidence": "obs-read-s-trial",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "client": "south",
+      "tick": 2,
+      "route": "blue",
+      "revision": "r2",
+      "axis": "blue-green",
+      "scope": "trial",
+      "contract": "contract-trial-47",
+      "versions": {
+        "blue": "r2",
+        "green": "r1"
+      }
+    }
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "assess",
+    "event_id": "trial-assess",
+    "contract": "contract-trial-47"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-trial",
+    "id": "trial-assess"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-trial-ticket-north",
+    "id": "trial-assess:north"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-trial-ticket-south",
+    "id": "trial-assess:south"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "assess",
+    "event_id": "site-assess-1",
+    "contract": "contract-site-47"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-site-1",
+    "id": "site-assess-1"
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-shared-g4",
+    "id": "obs-shared-g4",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 5,
+    "object_uid": "shared-g4",
+    "request_id": "req-shared-g4",
+    "actor": "local-lab",
+    "at": 4,
+    "digest": "07d489547d325cb213e692d3547bcb7fc5c9c409681523b16df08486475baa14"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-shared-g4",
+    "id": "shared-g4",
+    "evidence": "obs-shared-g4",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "tick": 4,
+      "route": "green",
+      "revision": "r2",
+      "axis": "blue-green",
+      "scope": "shared",
+      "versions": {
+        "blue": "r1",
+        "green": "r2"
+      }
+    }
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "assess",
+    "event_id": "site-assess-2",
+    "contract": "contract-site-47"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-site-2",
+    "id": "site-assess-2"
+  },
+  {
+    "subsystem": "capture",
+    "op": "receive",
+    "event_id": "obs-shared-b5",
+    "id": "obs-shared-b5",
+    "source": "read-simulator",
+    "generation": 1,
+    "seq": 6,
+    "object_uid": "shared-b5",
+    "request_id": "req-shared-b5",
+    "actor": "local-lab",
+    "at": 5,
+    "digest": "3758687bdea2718d909cb456292b2e12cb37830f7ebece878a7502775a2abe21"
+  },
+  {
+    "subsystem": "readprobe",
+    "op": "record",
+    "event_id": "record-shared-b5",
+    "id": "shared-b5",
+    "evidence": "obs-shared-b5",
+    "payload": {
+      "rehearsal": "rehearsal-47",
+      "tick": 5,
+      "route": "blue",
+      "revision": "r1",
+      "axis": "blue-green",
+      "scope": "shared",
+      "versions": {
+        "blue": "r1",
+        "green": "r2"
+      }
+    }
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "assess",
+    "event_id": "site-assess-3",
+    "contract": "contract-site-47"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-site-3",
+    "id": "site-assess-3"
+  },
+  {
+    "subsystem": "readcheck",
+    "op": "receipt",
+    "event_id": "load-site-2-again",
+    "id": "site-assess-2"
+  }
+]

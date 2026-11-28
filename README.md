@@ -15,4 +15,18 @@ python -m unittest discover -s tests -v
 `python -B -m auditcourt readcheck --db readcheck.sqlite --fixture fixtures/readcheck_local.json`
 submits captured display observations and returns a receipt after all required clients observed the
 expected display. A route version map records which backing revisions the simulator instruments at
-each read. The current receipt is about the displayed value. It makes no claim about route identity.
+each read. The original receipt is about the displayed value only. It makes no claim about route
+identity and never issues a publication ticket; `assess_display` and an `assess` without a contract
+keep that behaviour, and `receipt` still loads it by event id.
+
+`fixtures/readcheck_contracts.json` exercises the two signed release contracts. A `site` contract is
+the full-site publication contract: both clients share one blue-to-green switch, the actual fence `f`
+is only known to lie in an allowed window, and `t < f` reads blue while `t >= f` reads green. A site
+assessment rebuilds every seat's feasible fences from its actually recorded reads and requires every
+permitted fence to be covered, not just one common axis. A `trial` contract is the isolated trial:
+each seat's route is fixed before its read request and serves only the named reads; a pass issues one
+restricted ticket per seat and never a site ticket. Only captured shared-axis routing receipts
+(`scope: shared`) narrow the fence window; isolated trial pins do not. A blue receipt at `t` proves
+`f > t`, a green receipt proves `f <= t`, and contradictory shared receipts block signing. Tickets
+are persisted with their passing assessment and `receipt` returns the conclusion and evidence as they
+stood at issue time; later observations are realised by a new assessment.

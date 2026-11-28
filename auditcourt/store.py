@@ -15,12 +15,23 @@ CREATE TABLE IF NOT EXISTS disclosure_cases(id TEXT PRIMARY KEY,object_uid TEXT,
 CREATE TABLE IF NOT EXISTS cleanup_cases(id TEXT PRIMARY KEY,object_uid TEXT,decision TEXT,at INTEGER,reason TEXT);
 CREATE TABLE IF NOT EXISTS published_reads (
     id TEXT PRIMARY KEY, rehearsal TEXT NOT NULL, client TEXT NOT NULL, tick INTEGER NOT NULL,
-    display TEXT NOT NULL, versions TEXT NOT NULL, evidence TEXT NOT NULL);
+    display TEXT NOT NULL, versions TEXT NOT NULL, evidence TEXT NOT NULL,
+    scope TEXT NOT NULL, contract_id TEXT, route TEXT, revision TEXT, axis TEXT);
+CREATE TABLE IF NOT EXISTS read_contracts (
+    id TEXT PRIMARY KEY, rehearsal TEXT NOT NULL, kind TEXT NOT NULL,
+    target_revision TEXT NOT NULL, expected_display TEXT NOT NULL,
+    clients TEXT NOT NULL, window_lo INTEGER, window_hi INTEGER, axis TEXT,
+    pins TEXT, named_reads TEXT, signed_seq INTEGER);
 CREATE TABLE IF NOT EXISTS read_decisions (id TEXT PRIMARY KEY, rehearsal TEXT NOT NULL, decision TEXT NOT NULL,
     observations TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS read_tickets (
+    id TEXT PRIMARY KEY, assessment TEXT NOT NULL, contract_id TEXT NOT NULL,
+    rehearsal TEXT NOT NULL, kind TEXT NOT NULL, scope TEXT NOT NULL,
+    client TEXT, route TEXT, revision TEXT, observation TEXT,
+    decision TEXT NOT NULL, evidence TEXT NOT NULL, issued_seq INTEGER);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['event_sources','audit_events','sequence_gaps','conflict_cases','evidence_chains','chain_members','sealing_receipts','relation_edges','retention_policies','legal_holds','disclosure_cases','cleanup_cases','published_reads','read_decisions']
+TABLES=['event_sources','audit_events','sequence_gaps','conflict_cases','evidence_chains','chain_members','sealing_receipts','relation_edges','retention_policies','legal_holds','disclosure_cases','cleanup_cases','published_reads','read_contracts','read_decisions','read_tickets']
 def connect(path):
     db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
 def one(db,sql,args=()):
