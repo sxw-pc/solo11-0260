@@ -3,6 +3,24 @@ from . import routing
 from .store import act, one
 
 
+def route(db, scope, dimensions):
+    """Resolve the active table for a dimension triple.
+
+    This is the same ``routing.active`` + ``routing.select`` boundary that
+    :func:`handle` uses to open a ticket; the merge enablement uses it to prove
+    the published merged table routes pending traffic exactly as verified.
+    Returns ``None`` when the scope has no published table yet.
+    """
+    current = routing.active(db, scope)
+    if not current:
+        return None
+    return {
+        'version': current['version'],
+        'destination': routing.select(current['rules'], dimensions),
+        'rules': current['rules'],
+    }
+
+
 def handle(db, command):
     if command['op'] != 'open':
         return {'decision': 'unknown_operation'}

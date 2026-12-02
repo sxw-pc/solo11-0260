@@ -28,3 +28,38 @@ Run `python -m auditcourt custody --db audit.sqlite --fixture fixtures/custody_c
 matching site/severity/signal combination determines a destination. `triage
 open` persists an actual local ticket in that queue, bound to the version in
 force at intake. Use `fixtures/routing_precedence.json` to exercise reordering.
+
+### Signed merge of co-managed routing tables
+
+The warehouse and heat-alarm teams co-manage one desk and circle overlapping
+field regions, so replacing one ordered table lets a single ordering decide
+the shared intersection. `routing_merge merge_enable` accepts a merge
+application containing the old table, the proposed table, and each party's
+signed grant (`region` = up to three explicit values per dimension, `source` =
+`old`/`proposed`, plus an integer `priority` table that resolves overlaps).
+
+The merge normalizes the signed regions onto a finite grid (each dimension's
+explicit values plus one residual bucket for unlisted values), resolves every
+grid point through the priority grants with the real first-match matcher, and
+exhaustively synthesizes an ordered constant/`*` rule list that reproduces the
+whole grid inside the shift terminal's budget of at most two explicit rows.
+The verified rows are atomically published as the next `routing_versions`
+row; tickets already opened stay frozen on their intake version, and
+`triage open` routes real tickets from the merged table unchanged. If the
+contract projection cannot fit two rows the whole enablement is blocked with
+`merge_undeployable` and a recomputable certificate (enumerated lists checked,
+zero solutions, the minimal three-row projection and per-row deletion
+counterexamples); the old version keeps serving real intake.
+
+`fixtures/routing_merge.json` exercises both contracts on one scope (safety
+preserves the original west/critical priority so `west/critical/heat` stays
+`pager` while `east/critical/heat` goes `manual`; the heat override sends all
+heat to `manual` and keeps non-heat `west/critical` on `pager`), unlisted
+values, the incompatible two-row conflict on `conflict_desk`, identical
+application re-delivery, and replay.
+
+```sh
+python -B -m auditcourt routing_merge --db routing_merge.sqlite --fixture fixtures/routing_merge.json
+python -B -m auditcourt replay --db routing_merge.sqlite
+python -B -m unittest discover -s tests -v
+```

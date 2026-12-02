@@ -47,8 +47,8 @@ def act(db,sub,x,handler):
         db.execute('INSERT INTO events(subsystem,event_id,payload,result) VALUES(?,?,?,?)',(sub,x['event_id'],body,json.dumps(result,sort_keys=True,ensure_ascii=False)))
         return result
 def replay(path):
-    from . import capture,seal,hold,custody,coverage,feed,followup,controls,maintenance,routing,triage
-    a=connect(path);b=connect(':memory:');handlers={'capture':capture.run,'seal':seal.run,'hold':hold.run,'custody':custody.run,'coverage':coverage.run,'feed':feed.run,'followup':followup.run,'controls':controls.run,'maintenance':maintenance.run,'routing':routing.run,'triage':triage.run};bad=[];events=many(a,'SELECT * FROM events ORDER BY seq')
+    from . import capture,seal,hold,custody,coverage,feed,followup,controls,maintenance,routing,triage,routing_merge
+    a=connect(path);b=connect(':memory:');handlers={'capture':capture.run,'seal':seal.run,'hold':hold.run,'custody':custody.run,'coverage':coverage.run,'feed':feed.run,'followup':followup.run,'controls':controls.run,'maintenance':maintenance.run,'routing':routing.run,'triage':triage.run,'routing_merge':routing_merge.run};bad=[];events=many(a,'SELECT * FROM events ORDER BY seq')
     for i,e in enumerate(events,1):
         got=handlers[e['subsystem']](b,json.loads(e['payload']))
         if got!=json.loads(e['result']):bad.append({'event':i})

@@ -1,0 +1,387 @@
+[
+  {
+    "subsystem": "routing",
+    "op": "publish",
+    "scope": "joint_desk",
+    "id": "base-publish",
+    "event_id": "base-publish",
+    "version": 1,
+    "rules": [
+      {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"},
+      {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"}
+    ]
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-before-merge",
+    "event_id": "ticket-before-merge",
+    "site": "west",
+    "severity": "critical",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "routing_merge",
+    "op": "merge_enable",
+    "scope": "joint_desk",
+    "id": "merge-safety",
+    "event_id": "merge-safety",
+    "max_rules": 2,
+    "old": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"},
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"}
+      ]
+    },
+    "proposed": {
+      "version": 2,
+      "rules": [
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"},
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"}
+      ]
+    },
+    "contract": {
+      "signer": "safety_duty_group",
+      "kind": "preserve_original_emergency_priority",
+      "fallback": "old",
+      "grants": [
+        {"id": "warehouse_west_critical", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["west"], "severity": ["critical"]}, "source": "old"},
+        {"id": "heat_coverage", "party": "heat_alarm_team", "priority": 10,
+         "region": {"signal": ["heat"]}, "source": "proposed"}
+      ]
+    },
+    "probes": [
+      {"site": "west", "severity": "critical", "signal": "heat"},
+      {"site": "east", "severity": "critical", "signal": "heat"},
+      {"site": "west", "severity": "critical", "signal": "noise"},
+      {"site": "west", "severity": "critical", "signal": "storm"},
+      {"site": "west", "severity": "advisory", "signal": "noise"},
+      {"site": "east", "severity": "critical", "signal": "noise"}
+    ]
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-wch",
+    "event_id": "ticket-safety-wch",
+    "site": "west",
+    "severity": "critical",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-ech",
+    "event_id": "ticket-safety-ech",
+    "site": "east",
+    "severity": "critical",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-wcn",
+    "event_id": "ticket-safety-wcn",
+    "site": "west",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-wcs",
+    "event_id": "ticket-safety-wcs",
+    "site": "west",
+    "severity": "critical",
+    "signal": "storm"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-wan",
+    "event_id": "ticket-safety-wan",
+    "site": "west",
+    "severity": "advisory",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-safety-ecn",
+    "event_id": "ticket-safety-ecn",
+    "site": "east",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "routing_merge",
+    "op": "merge_enable",
+    "scope": "joint_desk",
+    "id": "merge-safety",
+    "event_id": "merge-safety",
+    "max_rules": 2,
+    "old": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"},
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"}
+      ]
+    },
+    "proposed": {
+      "version": 2,
+      "rules": [
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"},
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"}
+      ]
+    },
+    "contract": {
+      "signer": "safety_duty_group",
+      "kind": "preserve_original_emergency_priority",
+      "fallback": "old",
+      "grants": [
+        {"id": "warehouse_west_critical", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["west"], "severity": ["critical"]}, "source": "old"},
+        {"id": "heat_coverage", "party": "heat_alarm_team", "priority": 10,
+         "region": {"signal": ["heat"]}, "source": "proposed"}
+      ]
+    },
+    "probes": [
+      {"site": "west", "severity": "critical", "signal": "heat"},
+      {"site": "east", "severity": "critical", "signal": "heat"},
+      {"site": "west", "severity": "critical", "signal": "noise"},
+      {"site": "west", "severity": "critical", "signal": "storm"},
+      {"site": "west", "severity": "advisory", "signal": "noise"},
+      {"site": "east", "severity": "critical", "signal": "noise"}
+    ]
+  },
+  {
+    "subsystem": "routing_merge",
+    "op": "merge_enable",
+    "scope": "joint_desk",
+    "id": "merge-heat",
+    "event_id": "merge-heat",
+    "max_rules": 2,
+    "old": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"},
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"}
+      ]
+    },
+    "proposed": {
+      "version": 2,
+      "rules": [
+        {"site": "*", "severity": "*", "signal": "heat", "destination": "manual"},
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "pager"}
+      ]
+    },
+    "contract": {
+      "signer": "heat_alarm_team",
+      "kind": "special_heat_override_contract",
+      "fallback": "old",
+      "grants": [
+        {"id": "heat_coverage", "party": "heat_alarm_team", "priority": 20,
+         "region": {"signal": ["heat"]}, "source": "proposed"},
+        {"id": "warehouse_west_critical", "party": "warehouse_team", "priority": 10,
+         "region": {"site": ["west"], "severity": ["critical"]}, "source": "old"}
+      ]
+    },
+    "probes": [
+      {"site": "west", "severity": "critical", "signal": "heat"},
+      {"site": "west", "severity": "critical", "signal": "noise"},
+      {"site": "west", "severity": "critical", "signal": "storm"},
+      {"site": "east", "severity": "critical", "signal": "heat"},
+      {"site": "east", "severity": "critical", "signal": "storm"},
+      {"site": "west", "severity": "advisory", "signal": "heat"}
+    ]
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-wch",
+    "event_id": "ticket-heat-wch",
+    "site": "west",
+    "severity": "critical",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-wcn",
+    "event_id": "ticket-heat-wcn",
+    "site": "west",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-wcs",
+    "event_id": "ticket-heat-wcs",
+    "site": "west",
+    "severity": "critical",
+    "signal": "storm"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-ech",
+    "event_id": "ticket-heat-ech",
+    "site": "east",
+    "severity": "critical",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-ecs",
+    "event_id": "ticket-heat-ecs",
+    "site": "east",
+    "severity": "critical",
+    "signal": "storm"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "joint_desk",
+    "id": "ticket-heat-wah",
+    "event_id": "ticket-heat-wah",
+    "site": "west",
+    "severity": "advisory",
+    "signal": "heat"
+  },
+  {
+    "subsystem": "routing",
+    "op": "publish",
+    "scope": "conflict_desk",
+    "id": "conflict-publish",
+    "event_id": "conflict-publish",
+    "version": 1,
+    "rules": [
+      {"site": "west", "severity": "*", "signal": "*", "destination": "pager"},
+      {"site": "east", "severity": "*", "signal": "*", "destination": "manual"}
+    ]
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "conflict_desk",
+    "id": "ticket-conflict-before-wc",
+    "event_id": "ticket-conflict-before-wc",
+    "site": "west",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "conflict_desk",
+    "id": "ticket-conflict-before-east",
+    "event_id": "ticket-conflict-before-east",
+    "site": "east",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "routing_merge",
+    "op": "merge_enable",
+    "scope": "conflict_desk",
+    "id": "merge-conflict",
+    "event_id": "merge-conflict",
+    "max_rules": 2,
+    "old": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "*", "signal": "*", "destination": "pager"},
+        {"site": "east", "severity": "*", "signal": "*", "destination": "manual"}
+      ]
+    },
+    "proposed": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "desk"}
+      ]
+    },
+    "contract": {
+      "signer": "configuration_merge_board",
+      "kind": "west_critical_desk_carveout_with_preserved_slices",
+      "fallback": "old",
+      "grants": [
+        {"id": "change_west_critical_to_desk", "party": "change_proposer", "priority": 30,
+         "region": {"site": ["west"], "severity": ["critical"]}, "source": "proposed"},
+        {"id": "preserve_west_slice", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["west"]}, "source": "old"},
+        {"id": "preserve_east_slice", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["east"]}, "source": "old"}
+      ]
+    }
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "conflict_desk",
+    "id": "ticket-conflict-after-wc",
+    "event_id": "ticket-conflict-after-wc",
+    "site": "west",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "triage",
+    "op": "open",
+    "scope": "conflict_desk",
+    "id": "ticket-conflict-after-east",
+    "event_id": "ticket-conflict-after-east",
+    "site": "east",
+    "severity": "critical",
+    "signal": "noise"
+  },
+  {
+    "subsystem": "routing_merge",
+    "op": "merge_enable",
+    "scope": "conflict_desk",
+    "id": "merge-conflict",
+    "event_id": "merge-conflict",
+    "max_rules": 2,
+    "old": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "*", "signal": "*", "destination": "pager"},
+        {"site": "east", "severity": "*", "signal": "*", "destination": "manual"}
+      ]
+    },
+    "proposed": {
+      "version": 1,
+      "rules": [
+        {"site": "west", "severity": "critical", "signal": "*", "destination": "desk"}
+      ]
+    },
+    "contract": {
+      "signer": "configuration_merge_board",
+      "kind": "west_critical_desk_carveout_with_preserved_slices",
+      "fallback": "old",
+      "grants": [
+        {"id": "change_west_critical_to_desk", "party": "change_proposer", "priority": 30,
+         "region": {"site": ["west"], "severity": ["critical"]}, "source": "proposed"},
+        {"id": "preserve_west_slice", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["west"]}, "source": "old"},
+        {"id": "preserve_east_slice", "party": "warehouse_team", "priority": 20,
+         "region": {"site": ["east"]}, "source": "old"}
+      ]
+    }
+  }
+]
