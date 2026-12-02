@@ -31,3 +31,25 @@ branch and target in `commission_runs`. An independent maintenance inspector can
 verify the actual change. Run `python -B -m auditcourt commission --fixture
 fixtures/commission_timeline.json --db commission.sqlite` followed by
 `python -B -m auditcourt replay --db commission.sqlite`.
+
+### Evidence-backed commission undo
+
+The undo of a wrong upstream `push` never edits the ledger: the push, the later
+high-gear commission run, the actual device change and its independent reading
+all remain. `auditcourt/undo.py` opens a case covering one upstream object and
+one conditional target, and proceeds through three separate operations —
+`file`/`approve`, `adjust`, `verify` — each re-checking frozen revisions and its
+own maintenance authorization. If any affected item has moved or lacks an
+independent authorization, the case writes no item at all and is sent back for
+re-review; an old approval can never overwrite the real new value.
+
+Two contracts are supported. `preserve` (production lead) only compensates the
+upstream object back to the push's original `before` value and keeps the
+verified target setting, retaining the old reading with the revision it came
+from. `rule` (process lead) also re-applies the confirmed conditional rule to
+the compensated upstream value and really moves the target, but the case stays
+`adjusted` until a genuinely new independent field reading arrives: neither the
+old reading nor a non-materialized `commission shadow` projection can certify
+the new state. Run `python -B -m auditcourt undo --fixture
+fixtures/commission_undo.json --db undo.sqlite` followed by
+`python -B -m auditcourt replay --db undo.sqlite`.
